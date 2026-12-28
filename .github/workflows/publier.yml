@@ -1,0 +1,31 @@
+# Crée la version (page Releases) avec les paquets déjà présents dans <version>/ : .deb, .rpm et .pkg.
+# Aucun code source ici : les paquets sont fabriqués et essayés ailleurs. Lancer : écrire la version dans a-publier.txt.
+name: Publier une version
+on:
+  push:
+    branches: [main]
+    paths: [a-publier.txt]
+permissions:
+  contents: write
+concurrency: publier
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          read -r v < a-publier.txt
+          [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          shopt -s nullglob
+          fichiers=("$v"/*.deb "$v"/*.rpm "$v"/*.pkg)
+          (( ${#fichiers[@]} > 0 ))
+          if gh release view "v$v" >/dev/null 2>&1; then
+            gh release upload "v$v" "${fichiers[@]}" --clobber
+          else
+            gh release create "v$v" "${fichiers[@]}" --target main --latest --title "Laurzya Mail $v" --notes-file "$v/notes.md"
+          fi
+          gh release view "v$v" --json assets --jq '.assets[] | "\(.name) \(.digest)"'
