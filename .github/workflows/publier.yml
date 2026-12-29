@@ -1,4 +1,4 @@
-# Crée la version (page Releases) avec les paquets déjà présents dans <version>/ : .deb, .rpm, .pkg et .dmg.
+# Crée la version (page Releases) avec les paquets déjà présents dans <version>/ : .deb, .rpm, .pkg, .dmg et .exe.
 # Aucun code source ici : les paquets sont fabriqués et essayés ailleurs. Lancer : écrire la version dans a-publier.txt.
 name: Publier une version
 on:
@@ -21,10 +21,14 @@ jobs:
           read -r v < a-publier.txt
           [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           shopt -s nullglob
-          fichiers=("$v"/*.deb "$v"/*.rpm "$v"/*.pkg "$v"/*.dmg)
+          fichiers=("$v"/*.deb "$v"/*.rpm "$v"/*.pkg "$v"/*.dmg "$v"/*.exe)
           (( ${#fichiers[@]} > 0 ))
           if gh release view "v$v" >/dev/null 2>&1; then
-            gh release upload "v$v" "${fichiers[@]}" --clobber
+            # Version déjà en ligne : seulement les fichiers qui manquent, les autres ne bougent pas.
+            deja=$(gh release view "v$v" --json assets --jq '.assets[].name')
+            for f in "${fichiers[@]}"; do
+              grep -qxF "$(basename "$f")" <<< "$deja" || gh release upload "v$v" "$f"
+            done
           else
             gh release create "v$v" "${fichiers[@]}" --target main --latest --title "Laurzya Mail $v" --notes-file "$v/notes.md"
           fi

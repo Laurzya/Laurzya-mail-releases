@@ -10,4 +10,7 @@ wget https://raw.githubusercontent.com/Laurzya/Laurzya-mail-releases/main/laurzy
 sudo dnf install ./laurzya-mail-latest.x86_64.rpm
 ```
 
+**Windows 10 et 11** (version 0.19.3) : le fichier `-setup.exe` de la dernière version, dans l'onglet Releases. Il n'est pas signé :
+si Windows affiche « Windows a protégé votre ordinateur », cliquer sur « Informations complémentaires », puis « Exécuter quand même ».
+
 © 2026 Laurzya.
