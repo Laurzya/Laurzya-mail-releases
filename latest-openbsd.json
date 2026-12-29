@@ -1,7 +1,10 @@
 {
-  "version": "0.19.2",
+  "version": "0.19.3",
+  "notes": "### Réparé\n- La fenêtre ne se fige plus et ne plante plus quand il faut beaucoup de mémoire, ni dans une machine virtuelle sans carte graphique.\n- L'application répond aussi pendant une animation.\n- « Redémarrer » rouvre bien l'application après une mise à jour (dès la prochaine).",
+  "notes_en": "### Fixed\n- The window no longer freezes or crashes when a lot of memory is needed, nor in a virtual machine without a graphics card.\n- The app also responds during an animation.\n- “Restart” really reopens the app after an update (from the next one).",
+  "notes_es": "### Corregido\n- La ventana ya no se congela ni falla cuando hace falta mucha memoria, ni en una máquina virtual sin tarjeta gráfica.\n- La aplicación también responde durante una animación.\n- «Reiniciar» vuelve a abrir la aplicación tras una actualización (a partir de la próxima).",
   "tgz": {
-    "file": "0.19.2/laurzya-mail-0.19.2.tgz",
-    "sha256": "1067996b19e48cbc703d54716c07a59e07861e69ec85aff7e09289a706d244c8"
+    "file": "0.19.3/laurzya-mail-0.19.3.tgz",
+    "sha256": "c4c6dd8e19884c980c94b2058ccabc01228bb1dc73ec6f0445199e1d15c80cef"
   }
 }
